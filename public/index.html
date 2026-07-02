@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Goals CRM</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+      <div class="login-card">
+        <h1>Monthly Goals CRM</h1>
+        <p class="subtitle">Team Performance Tracker</p>
+        <form id="login-form">
+          <input type="text" id="login-username" placeholder="Username" required autocomplete="username">
+          <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
+          <button type="submit" class="btn btn-primary btn-full">Login</button>
+          <div id="login-error" class="error-msg"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-screen" class="screen">
+      <nav id="sidebar">
+        <div class="sidebar-header">
+          <h2>Goals CRM</h2>
+          <span id="user-badge" class="badge"></span>
+        </div>
+        <ul id="nav-menu">
+          <li data-page="dashboard" class="active"><span class="icon">📊</span> Dashboard</li>
+          <li data-page="overview"><span class="icon">🏠</span> Overview Board</li>
+          <li data-page="goals"><span class="icon">🎯</span> Goals</li>
+          <li data-page="weekly"><span class="icon">📅</span> Weekly Actuals</li>
+          <li data-page="leaderboard"><span class="icon">🏆</span> Leaderboard</li>
+          <li data-page="reports"><span class="icon">📈</span> Reports</li>
+          <li data-page="feedback"><span class="icon">💬</span> Feedback</li>
+          <li data-page="appraisal" class="admin-only"><span class="icon">📋</span> Appraisal</li>
+          <li data-page="users" class="no-member"><span class="icon">👥</span> Users</li>
+          <li data-page="verticals"><span class="icon">🏷️</span> Verticals</li>
+          <li data-page="coupons"><span class="icon">🎟️</span> Coupons</li>
+          <li data-page="audit" class="no-member"><span class="icon">📝</span> Audit Log</li>
+          <li data-page="company" class="admin-only"><span class="icon">🏢</span> Company View</li>
+          <li data-page="settings"><span class="icon">⚙️</span> Settings</li>
+        </ul>
+        <div class="sidebar-footer">
+          <button id="btn-logout" class="btn btn-sm">Logout</button>
+        </div>
+      </nav>
+
+      <main id="content">
+        <div id="topbar">
+          <button id="menu-toggle" class="btn btn-sm">☰</button>
+          <div id="month-selector">
+            <label>Month: </label>
+            <input type="month" id="current-month">
+          </div>
+          <div id="user-info">
+            <span id="user-name"></span>
+            <span id="user-role" class="badge"></span>
+          </div>
+        </div>
+        <div id="page-content"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal" class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title"></h3>
+        <button id="modal-close" class="btn btn-sm">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
